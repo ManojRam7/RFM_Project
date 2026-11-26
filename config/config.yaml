@@ -1,0 +1,48 @@
+project:
+  project_id: "rfm-project-515019"
+  region: "europe-west2"
+  zone: "europe-west2-a"
+
+storage:
+  bucket_name: "rfm-project-515019-debt-recovery"
+  raw_prefix: "raw"
+  curated_prefix: "curated"
+  scripts_prefix: "jobs"
+  models_prefix: "models"
+
+bigquery:
+  dataset_id: "rfm_debt_analytics"
+  location: "europe-west2"
+  tables:
+    customer_snapshot: "fact_customer_rfm_snapshot"
+    ab_experiment: "fact_ab_experiment_accounts"
+    monthly_kpis: "mart_monthly_kpis"
+    team_performance: "mart_team_performance"
+    treatment_performance: "mart_treatment_performance"
+    roll_rate_matrix: "mart_roll_rate_matrix"
+    cumulative_recovery: "mart_cumulative_recovery"
+    segment_definitions: "dim_segment_definitions"
+
+dataproc:
+  cluster_name: "rfm-spark-cluster"
+  serverless_batch_prefix: "rfm-segmentation-batch"
+
+artifact_registry:
+  repository_name: "rfm-scoring-repo"
+  image_name: "rfm-scoring-service"
+  image_tag: "v1.0.0"
+
+gke:
+  cluster_name: "rfm-analytics-gke"
+  namespace: "debt-recovery"
+  service_account: "rfm-ReadWrite-sa"
+
+experiment_parameters:
+  snapshot_date: "2024-06-30"
+  total_customers: 205000
+  in_debt_rate: 0.309
+  ab_sample_per_group: 5000
+  native_model_recovery_rate: 0.4000
+  rfm_model_recovery_rate: 0.4330      # +8.25% relative improvement (within 7-9% CV range)
+  native_model_avg_recovery_days: 47.1
+  rfm_model_avg_recovery_days: 40.1     # -7.0 days reduction in average recovery time

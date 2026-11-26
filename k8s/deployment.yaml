@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rfm-scoring-service
+  namespace: default
+  labels:
+    app: rfm-scoring-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rfm-scoring-service
+  template:
+    metadata:
+      labels:
+        app: rfm-scoring-service
+    spec:
+      containers:
+        - name: rfm-scoring-service
+          image: europe-west2-docker.pkg.dev/rfm-project-515019/rfm-scoring-repo/rfm-scoring-service:v1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GCP_PROJECT_ID
+              value: "rfm-project-515019"
+            - name: BQ_DATASET
+              value: "rfm_debt_analytics"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rfm-scoring-service-lb
+  namespace: default
+spec:
+  type: LoadBalancer
+  selector:
+    app: rfm-scoring-service
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080

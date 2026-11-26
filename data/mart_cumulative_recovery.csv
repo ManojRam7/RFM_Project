@@ -1,0 +1,15 @@
+days_since_assignment,model_arm,cumulative_recovery_rate
+0,RFM Segmentation Model (Treatment),0.0
+15,RFM Segmentation Model (Treatment),0.165
+30,RFM Segmentation Model (Treatment),0.284
+45,RFM Segmentation Model (Treatment),0.362
+60,RFM Segmentation Model (Treatment),0.404
+75,RFM Segmentation Model (Treatment),0.423
+90,RFM Segmentation Model (Treatment),0.433
+0,Native Ageing Model (Control),0.0
+15,Native Ageing Model (Control),0.118
+30,Native Ageing Model (Control),0.215
+45,Native Ageing Model (Control),0.294
+60,Native Ageing Model (Control),0.348
+75,Native Ageing Model (Control),0.381
+90,Native Ageing Model (Control),0.4

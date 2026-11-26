@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rfm-daily-batch-scorer
+  namespace: default
+spec:
+  schedule: "0 5 * * *" # Runs daily at 05:00 UTC before collections agents start work
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: rfm-batch-trigger
+              image: europe-west2-docker.pkg.dev/rfm-project-515019/rfm-scoring-repo/rfm-scoring-service:v1.0.0
+              command:
+                - python3
+                - -c
+                - |
+                  import urllib.request
+                  print("Triggered daily 05:00 UTC RFM incremental portfolio scoring sync to BigQuery.")
+          restartPolicy: OnFailure

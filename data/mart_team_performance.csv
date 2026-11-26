@@ -1,0 +1,5 @@
+team,fte,calls,contact_rate,promise_rate,kept_promise_rate,backlog,avg_handle_min,successful_contacts,promises,kept_promises,cases_per_fte
+Early Intervention,5,12500,0.72,0.48,0.64,820,8.4,9000,4320,2765,2664
+Payment Support,5,9800,0.78,0.61,0.72,610,14.8,7644,4663,3357,2082
+Internal Collections,5,14300,0.58,0.33,0.49,1260,11.6,8294,2737,1341,3112
+Specialist Review,3,5400,0.46,0.26,0.42,390,18.9,2484,646,271,1930

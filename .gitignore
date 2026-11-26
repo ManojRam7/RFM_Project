@@ -1,0 +1,11 @@
+# Ignore 74MB full generated snapshot CSV (generated deterministically via data_generator/generate_200k_portfolio.py and stored in GCS/BigQuery)
+data/fact_customer_rfm_snapshot.csv
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.venv/
+venv/
+.ipynb_checkpoints/
